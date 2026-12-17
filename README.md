@@ -3,75 +3,73 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-      <img alt="Khang Nguyen — Solution Architect & Founder at Geometal" src="./assets/banner-dark.svg" width="100%" />
+      <img alt="Khang Nguyen — Technical Lead to Solution Architect" src="./assets/banner-dark.svg" width="100%" />
     </picture>
   </a>
 </div>
 
 <p align="center">
-  <a href="https://geometal.store"><img src="https://img.shields.io/badge/Portal-geometal.store-0284c7?style=flat-square&labelColor=24292f" alt="Portal · geometal.store" /></a>
-  <a href="https://docs.geometal.store"><img src="https://img.shields.io/badge/Docs-docs.geometal.store-0f766e?style=flat-square&labelColor=24292f" alt="Docs · docs.geometal.store" /></a>
+  <a href="https://geometal.store"><img src="https://img.shields.io/badge/Ecosystem-geometal.store-0284c7?style=flat-square&labelColor=24292f" alt="Ecosystem · geometal.store" /></a>
   <a href="https://arch.geometal.store"><img src="https://img.shields.io/badge/Architecture-ADRs%20%26%20Blueprints-d97706?style=flat-square&labelColor=24292f" alt="Architecture · ADRs & Blueprints" /></a>
+  <a href="https://docs.geometal.store"><img src="https://img.shields.io/badge/Tech%20Docs-docs.geometal.store-0f766e?style=flat-square&labelColor=24292f" alt="Tech Docs · docs.geometal.store" /></a>
   <a href="https://tools.geometal.store"><img src="https://img.shields.io/badge/WASM%20Tools-14%20Local--First%20Apps-654FF0?style=flat-square&labelColor=24292f" alt="WASM Tools · 14 Local-First Apps" /></a>
   <a href="https://insight.geometal.store"><img src="https://img.shields.io/badge/InsightManager-28%20MCP%20Tools-7c3aed?style=flat-square&labelColor=24292f" alt="InsightManager · 28 MCP Tools" /></a>
   <a href="mailto:info@geometal.store"><img src="https://img.shields.io/badge/Contact-info%40geometal.store-475569?style=flat-square&labelColor=24292f" alt="Contact · info@geometal.store" /></a>
 </p>
 
-### About & Engineering Philosophy
+### Core Architecture Focus
 
-- Founder & Solution Architect at **Geometal** — guided by one principle: *"Deliver Real Value"* through open engineering knowledge and local-first tools.
-- Architecting **Polyglot Modular DDD** systems with clean Bounded Contexts (**Rust Axum** for core APIs & WASM + **Python FastAPI** for AI RAG & MCP).
-- Obsessed with lean infrastructure: running multi-subdomain production stacks cleanly under `1 GB RAM` with Unified JWT SSO and zero-trust data clarity.
-- Sharing Architecture Decision Records (ADRs), trade-off analyses, and zero-server WebAssembly developer utilities freely for the engineering community.
+- **High-Throughput OpenAPI & Event-Driven Systems:** Designing idempotent partner integration platforms, Kafka event contracts, transactional outbox pipelines, and automated SIT sandboxes (`Java`, `Python`, `PostgreSQL`).
+- **Real-Time Streaming & Low-Latency ML Serving:** Architecting stateful sliding-window rule engines (`Apache Flink`, `PySpark`) paired with online tree-ensemble scoring (`XGBoost`) under tight latency budgets.
+- **Enterprise GenAI, Hybrid RAG & Agentic AI:** Building ACL-scoped knowledge assistants (`AWS Bedrock`, `Milvus`, `LangChain`, `Cohere`), voice-driven workflows, and `MCP` tool runtimes with evaluation loops.
+- **Cloud-Native Kubernetes & Zero-Trust Security:** Hardening production workloads on `AWS EKS` with `Calico` default-deny network policies, `Docker` / `Jenkins` CI/CD, and `Grafana` Golden Signals observability.
 
-### Featured 6-Layer Solution Architect Stack
+### Featured Architecture Blueprints
 
-| Layer | Repository | Architectural Focus | CI Status |
-| :---: | :--- | :--- | :---: |
-| **L1 · Governance** | [`geometal-adr-vault`](https://github.com/nhkhangit/geometal-adr-vault) | Architecture Decision Records (ADRs) & Mermaid System Blueprints | [![ADR CI](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml/badge.svg)](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml) |
-| **L2 · Backend DDD** | [`rust-modular-ddd-blueprint`](https://github.com/nhkhangit/rust-modular-ddd-blueprint) | Plug-and-Play Modular DDD in Rust (Axum + Cargo Feature Flags) | [![Rust CI](https://github.com/nhkhangit/rust-modular-ddd-blueprint/actions/workflows/rust-ci.yml/badge.svg)](https://github.com/nhkhangit/rust-modular-ddd-blueprint/actions/workflows/rust-ci.yml) |
-| **L3 · Client WASM** | [`wasm-dev-workbench`](https://github.com/nhkhangit/wasm-dev-workbench) | Local-First Rust WebAssembly Utilities (JWT, SHA-256, JSON Diff) | [![WASM CI](https://github.com/nhkhangit/wasm-dev-workbench/actions/workflows/wasm-ci.yml/badge.svg)](https://github.com/nhkhangit/wasm-dev-workbench/actions/workflows/wasm-ci.yml) |
-| **L4 · AI & MCP** | [`python-mcp-architect-kit`](https://github.com/nhkhangit/python-mcp-architect-kit) | Modular DDD Starter for FastAPI & Model Context Protocol (MCP) | [![Python CI](https://github.com/nhkhangit/python-mcp-architect-kit/actions/workflows/python-ci.yml/badge.svg)](https://github.com/nhkhangit/python-mcp-architect-kit/actions/workflows/python-ci.yml) |
-| **L5 · Security & SSO** | [`unified-jwt-sso-gateway`](https://github.com/nhkhangit/unified-jwt-sso-gateway) | Zero-Dependency Go Cross-Subdomain JWT SSO & Rate Limiting Gateway | [![Go CI](https://github.com/nhkhangit/unified-jwt-sso-gateway/actions/workflows/go-ci.yml/badge.svg)](https://github.com/nhkhangit/unified-jwt-sso-gateway/actions/workflows/go-ci.yml) |
-| **L6 · Infra & FinOps** | [`sub1gb-vps-infra-kit`](https://github.com/nhkhangit/sub1gb-vps-infra-kit) | Sub-1GB VPS Blueprint (Nginx, systemd, PostgreSQL Tuning & Budget Gate) | [![Infra CI](https://github.com/nhkhangit/sub1gb-vps-infra-kit/actions/workflows/infra-ci.yml/badge.svg)](https://github.com/nhkhangit/sub1gb-vps-infra-kit/actions/workflows/infra-ci.yml) |
+| Domain | Repository | Architectural Focus | CI Status |
+| :--- | :--- | :--- | :---: |
+| **Event-Driven OpenAPI** | [`event-driven-openapi-blueprint`](https://github.com/nhkhangit/event-driven-openapi-blueprint) | Idempotency-Key Deduplication, Kafka Outbox & HMAC Webhooks (`Java 17`) | [![Java CI](https://github.com/nhkhangit/event-driven-openapi-blueprint/actions/workflows/java-ci.yml/badge.svg)](https://github.com/nhkhangit/event-driven-openapi-blueprint/actions/workflows/java-ci.yml) |
+| **Streaming & ML** | [`realtime-streaming-ml-blueprint`](https://github.com/nhkhangit/realtime-streaming-ml-blueprint) | Sliding-Window Rule Engine (`Flink`/`PySpark` pattern) & Online Tree Scoring | [![Streaming CI](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/actions/workflows/streaming-ci.yml/badge.svg)](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/actions/workflows/streaming-ci.yml) |
+| **Enterprise GenAI** | [`enterprise-rag-bedrock-milvus-kit`](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit) | Milvus Scalar ACL Retrieval, Hybrid RRF, Reranking & Bedrock Multi-Model Routing | [![RAG CI](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit/actions/workflows/rag-ci.yml/badge.svg)](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit/actions/workflows/rag-ci.yml) |
+| **Cloud & Zero-Trust** | [`aws-eks-calico-security-blueprint`](https://github.com/nhkhangit/aws-eks-calico-security-blueprint) | AWS EKS + Calico Default-Deny Policies, Non-Root Workloads & Grafana Signals | [![EKS Policy CI](https://github.com/nhkhangit/aws-eks-calico-security-blueprint/actions/workflows/eks-policy-ci.yml/badge.svg)](https://github.com/nhkhangit/aws-eks-calico-security-blueprint/actions/workflows/eks-policy-ci.yml) |
+| **ADRs & Trade-Offs** | [`geometal-adr-vault`](https://github.com/nhkhangit/geometal-adr-vault) | Architecture Decision Records, Live Benchmarks & Post-Mortems | [![ADR CI](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml/badge.svg)](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml) |
+| **Agentic AI & MCP** | [`python-mcp-architect-kit`](https://github.com/nhkhangit/python-mcp-architect-kit) | Modular DDD Starter for FastAPI & Model Context Protocol (`MCP`) Servers | [![Python CI](https://github.com/nhkhangit/python-mcp-architect-kit/actions/workflows/python-ci.yml/badge.svg)](https://github.com/nhkhangit/python-mcp-architect-kit/actions/workflows/python-ci.yml) |
 
-### The Geometal Ecosystem
+> Additional Systems Blueprints: [`rust-modular-ddd-blueprint`](https://github.com/nhkhangit/rust-modular-ddd-blueprint) · [`wasm-dev-workbench`](https://github.com/nhkhangit/wasm-dev-workbench) · [`unified-jwt-sso-gateway`](https://github.com/nhkhangit/unified-jwt-sso-gateway) · [`sub1gb-vps-infra-kit`](https://github.com/nhkhangit/sub1gb-vps-infra-kit)
+
+### Live Ecosystem & Latest ADRs
 
 <!-- ECOSYSTEM_STATUS:START -->
 | Subdomain | Bounded Context & Use Case | Core Engine | Status |
 | :--- | :--- | :--- | :---: |
-| [`geometal.store`](https://geometal.store) | Main Portal · 3D System Topology · Unified SSO · Architect Profile | `Rust Axum + React 3D` | 🟢 Live |
-| [`docs.geometal.store`](https://docs.geometal.store) | Technical Docs · Design Patterns · Study Notes · AI Tutor Bot | `Rust mod-knowledge + RAG` | 🟢 Live |
-| [`arch.geometal.store`](https://arch.geometal.store) | Visual System Architecture Gallery · Mermaid Zoom · ADRs & Trade-offs | `Rust mod-architecture` | 🟢 Live |
-| [`tools.geometal.store`](https://tools.geometal.store) | 14 Local-First Dev & Architect Tools (Crypto, JWT, Diff, Estimator) | `Rust WebAssembly` | 🟢 Live |
+| [`geometal.store`](https://geometal.store) | Main Portal · 3D System Topology · Unified SSO | `Rust Axum + React 3D` | 🟢 Live |
+| [`docs.geometal.store`](https://docs.geometal.store) | Technical Docs · Design Patterns · AI Tutor Bot | `Rust mod-knowledge + RAG` | 🟢 Live |
+| [`arch.geometal.store`](https://arch.geometal.store) | Visual System Architecture Gallery · Mermaid & ADRs | `Rust mod-architecture` | 🟢 Live |
+| [`tools.geometal.store`](https://tools.geometal.store) | 14 Local-First Dev & Architect Tools | `Rust WebAssembly` | 🟢 Live |
 | [`insight.geometal.store`](https://insight.geometal.store) | Living Product Case Study · Enterprise Ops + 28 MCP Tools | `Python FastAPI + MCP` | 🟢 Live |
 <!-- ECOSYSTEM_STATUS:END -->
 
-### Latest Architecture Decision Records
-
 <!-- ADR_FEED:START -->
-- [`ADR-0001`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0001-polyglot-modular-ddd-rust-python.md) — Polyglot Modular DDD with Rust Axum & Python FastAPI
-- [`ADR-0002`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0002-unified-jwt-sso-across-subdomains.md) — Unified Cookie/JWT SSO Across Five Subdomains
-- [`ADR-0003`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0003-sub-1gb-vps-memory-budgeting.md) — Sub-1GB VPS Memory Budgeting & Process Isolation
 - [`ADR-0004`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0004-local-first-rust-wasm-privacy-boundary.md) — Local-First Rust WebAssembly Privacy Boundary
 - [`ADR-0005`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0005-hybrid-rag-and-ai-consent-governance.md) — Hybrid RAG Streaming & Explicit AI Consent Governance
+- [`ADR-0006`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0006-idempotent-event-driven-apis-with-outbox.md) — Idempotent Event-Driven OpenAPI & Transactional Outbox
+- [`ADR-0007`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0007-dual-path-streaming-and-low-latency-ml-serving.md) — Dual-Path Streaming & Low-Latency Online ML Serving
+- [`ADR-0008`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0008-enterprise-hybrid-rag-with-acl-and-reranking.md) — Enterprise Hybrid RAG with Scalar ACLs & Reranking
 <!-- ADR_FEED:END -->
 
-### Core Architecture & Tech Stack
+### Core Tech Stack
 
-| Category | Stack & Patterns |
+| Layer | Technologies & Patterns |
 | :--- | :--- |
-| **Languages & Core** | ![Rust](https://img.shields.io/badge/Rust-dea584?style=flat-square&logo=rust&logoColor=111827) ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logo=python&logoColor=ffffff) ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=0f172a) ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=ffffff) ![SQL](https://img.shields.io/badge/PostgreSQL%20SQL-336791?style=flat-square&logo=postgresql&logoColor=ffffff) |
-| **Architecture & AI** | ![Axum + Tokio](https://img.shields.io/badge/Axum%20%2B%20Tokio-0f766e?style=flat-square) ![WebAssembly](https://img.shields.io/badge/WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=ffffff) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=ffffff) ![Modular DDD](https://img.shields.io/badge/Modular%20DDD-d97706?style=flat-square) ![RAG & MCP](https://img.shields.io/badge/RAG%20%26%20MCP-7c3aed?style=flat-square) |
-| **Infra & Data** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=ffffff) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=ffffff) ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=ffffff) ![AWS Lambda](https://img.shields.io/badge/AWS%20Lambda-FF9900?style=flat-square&logo=awslambda&logoColor=111827) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=ffffff) |
-
-### Engineering Highlights
+| **Backend & Messaging** | ![Java](https://img.shields.io/badge/Java%2017-b07219?style=flat-square&logo=openjdk&logoColor=ffffff) ![Python](https://img.shields.io/badge/Python-3572A5?style=flat-square&logo=python&logoColor=ffffff) ![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=ffffff) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=ffffff) ![Oracle](https://img.shields.io/badge/Oracle%20DB-F80000?style=flat-square&logo=oracle&logoColor=ffffff) |
+| **Streaming, Data & AI** | ![Apache Flink](https://img.shields.io/badge/Apache%20Flink-E6526F?style=flat-square&logo=apacheflink&logoColor=ffffff) ![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=ffffff) ![XGBoost](https://img.shields.io/badge/XGBoost-189FDD?style=flat-square) ![AWS Bedrock](https://img.shields.io/badge/AWS%20Bedrock-232F3E?style=flat-square&logo=amazonaws&logoColor=ffffff) ![Milvus](https://img.shields.io/badge/Milvus-00A1EA?style=flat-square) ![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square) |
+| **Cloud, Security & Systems** | ![AWS EKS](https://img.shields.io/badge/AWS%20EKS%20%2F%20Lambda-FF9900?style=flat-square&logo=amazonaws&logoColor=111827) ![Calico](https://img.shields.io/badge/Calico%20Zero--Trust-F9A000?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=ffffff) ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=ffffff) ![Rust](https://img.shields.io/badge/Rust%20%2B%20WASM-dea584?style=flat-square&logo=rust&logoColor=111827) ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=0f172a) |
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/highlights-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/highlights-light.svg" />
-    <img alt="Khang Nguyen Engineering Snapshot and Architecture Focus" src="./assets/highlights-dark.svg" width="100%" />
+    <img alt="Khang Nguyen Architecture and Systems Snapshot" src="./assets/highlights-dark.svg" width="100%" />
   </picture>
 </div>
 

@@ -1,4 +1,4 @@
-"""Sync live Geometal ecosystem status, ADR feed, & public repo count into README and SVGs."""
+"""Sync live Geometal ecosystem status, ADR feed, & repo/ADR counts into README and SVGs."""
 
 from __future__ import annotations
 
@@ -19,25 +19,25 @@ SUBDOMAINS = [
     (
         "geometal.store",
         "https://geometal.store",
-        "Main Portal · 3D System Topology · Unified SSO · Architect Profile",
+        "Main Portal · 3D System Topology · Unified SSO",
         "Rust Axum + React 3D",
     ),
     (
         "docs.geometal.store",
         "https://docs.geometal.store",
-        "Technical Docs · Design Patterns · Study Notes · AI Tutor Bot",
+        "Technical Docs · Design Patterns · AI Tutor Bot",
         "Rust mod-knowledge + RAG",
     ),
     (
         "arch.geometal.store",
         "https://arch.geometal.store",
-        "Visual System Architecture Gallery · Mermaid Zoom · ADRs & Trade-offs",
+        "Visual System Architecture Gallery · Mermaid & ADRs",
         "Rust mod-architecture",
     ),
     (
         "tools.geometal.store",
         "https://tools.geometal.store",
-        "14 Local-First Dev & Architect Tools (Crypto, JWT, Diff, Estimator)",
+        "14 Local-First Dev & Architect Tools",
         "Rust WebAssembly",
     ),
     (
@@ -87,15 +87,15 @@ def fetch_public_repo_count(username: str = "nhkhangit") -> int | None:
     return None
 
 
-def fetch_latest_adrs(limit: int = 5) -> list[tuple[str, str, str]]:
-    """Fetch latest ADR entries from nhkhangit/geometal-adr-vault."""
+def fetch_adrs(limit: int = 5) -> tuple[int, list[tuple[str, str, str]]]:
+    """Fetch total ADR count and latest ADR entries from nhkhangit/geometal-adr-vault."""
     items = fetch_json(
         "https://api.github.com/repos/nhkhangit/geometal-adr-vault/contents/docs/adr"
     )
     if not isinstance(items, list):
-        return []
+        return 0, []
 
-    adr_files = sorted(
+    all_adrs = sorted(
         (
             item
             for item in items
@@ -105,10 +105,11 @@ def fetch_latest_adrs(limit: int = 5) -> list[tuple[str, str, str]]:
             and item["name"] != "0000-template.md"
         ),
         key=lambda x: x["name"],
-    )[-limit:]
+    )
+    latest = all_adrs[-limit:]
 
     entries: list[tuple[str, str, str]] = []
-    for item in adr_files:
+    for item in latest:
         name = item["name"]
         num = name.split("-", 1)[0]
         slug_words = name[:-3].split("-", 1)[1].replace("-", " ").title()
@@ -129,7 +130,7 @@ def fetch_latest_adrs(limit: int = 5) -> list[tuple[str, str, str]]:
             f"https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/{name}",
         )
         entries.append((f"ADR-{num}", title, str(html_url)))
-    return entries
+    return len(all_adrs), entries
 
 
 def replace_block(text: str, marker: str, inner_lines: list[str]) -> str:
@@ -171,7 +172,11 @@ def update_readme(
     return True
 
 
-def update_highlight_svgs(public_repos: int | None, live_count: int) -> bool:
+def update_highlight_svgs(
+    public_repos: int | None,
+    adr_total: int,
+    live_count: int,
+) -> bool:
     """Update numeric counters inside highlight SVGs only when changed."""
     changed = False
     for svg_path in HIGHLIGHT_SVGS:
@@ -185,8 +190,14 @@ def update_highlight_svgs(public_repos: int | None, live_count: int) -> bool:
                 rf"\g<1>{public_repos}\g<2>",
                 new_text,
             )
+        if adr_total > 0:
+            new_text = re.sub(
+                r'(<text x="22" y="124"[^>]*>Architecture ADRs</text>\s*<text x="316" y="124"[^>]*>)\d+ Published(</text>)',
+                rf"\g<1>{adr_total} Published\g<2>",
+                new_text,
+            )
         new_text = re.sub(
-            r'(<text x="22" y="96"[^>]*>Ecosystem Subdomains</text>\s*<text x="316" y="96"[^>]*>)\d+ Live(</text>)',
+            r'(<text x="22" y="152"[^>]*>Ecosystem Subdomains</text>\s*<text x="316" y="152"[^>]*>)\d+ Live(</text>)',
             rf"\g<1>{live_count} Live\g<2>",
             new_text,
         )
@@ -207,11 +218,11 @@ def main() -> None:
         print(f"{host}: {status}")
 
     public_repos = fetch_public_repo_count()
-    adrs = fetch_latest_adrs()
-    print(f"public_repos: {public_repos}, adrs_fetched: {len(adrs)}")
+    adr_total, adrs = fetch_adrs()
+    print(f"public_repos: {public_repos}, adr_total: {adr_total}, adrs_fetched: {len(adrs)}")
 
     readme_changed = update_readme(statuses, adrs)
-    svg_changed = update_highlight_svgs(public_repos, live_count)
+    svg_changed = update_highlight_svgs(public_repos, adr_total, live_count)
     print(f"readme_changed={readme_changed}, svg_changed={svg_changed}")
 
 
