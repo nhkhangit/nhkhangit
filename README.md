@@ -59,3 +59,5 @@
     <img src="https://github.com/nhkhangit/nhkhangit/actions/workflows/ecosystem-health.yml/badge.svg" alt="Geometal Ecosystem Health Check" />
   </a>
 </p>
+
+<!-- Profile README activated -->
