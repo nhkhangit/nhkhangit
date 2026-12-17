@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Khang Nguyen — Solution Architect &amp; Founder at Geometal">
+  <defs>
+    <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b111b"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="glow-cyan" cx="78%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-amber" cx="14%" cy="84%" r="42%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid-dark" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="1200" height="320" rx="14" fill="url(#bg-dark)"/>
+  <rect width="1200" height="320" rx="14" fill="url(#grid-dark)" opacity="0.55"/>
+  <rect width="1200" height="320" rx="14" fill="url(#glow-cyan)"/>
+  <rect width="1200" height="320" rx="14" fill="url(#glow-amber)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="13.5" fill="none" stroke="#263244" stroke-width="1.5"/>
+
+  <!-- Left Column: Identity & Positioning (x=56..680) -->
+  <g transform="translate(56, 54)">
+    <!-- Eyebrow badge -->
+    <rect x="0" y="0" width="372" height="28" rx="6" fill="#0f2236" stroke="#1d4b6e" stroke-width="1"/>
+    <circle cx="15" cy="14" r="4" fill="#f59e0b"/>
+    <text x="28" y="18.5" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" letter-spacing="1.2">SOLUTION ARCHITECT · FOUNDER @ GEOMETAL</text>
+
+    <!-- Display Title -->
+    <text x="0" y="84" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="1.5">KHANG NGUYEN</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="122" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">
+      Polyglot Modular DDD · Rust + WebAssembly · Python AI &amp; MCP
+    </text>
+
+    <!-- Accent Divider -->
+    <rect x="0" y="148" width="520" height="2" rx="1" fill="url(#accent-line)"/>
+
+    <!-- Bottom Pill Row -->
+    <g transform="translate(0, 174)">
+      <!-- Pill 1 -->
+      <rect x="0" y="0" width="148" height="34" rx="8" fill="#132238" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+      <circle cx="17" cy="17" r="3.5" fill="#38bdf8"/>
+      <text x="28" y="21.5" fill="#e0f2fe" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">geometal.store</text>
+
+      <!-- Pill 2 -->
+      <rect x="162" y="0" width="132" height="34" rx="8" fill="#1f1a14" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1.2"/>
+      <circle cx="179" cy="17" r="3.5" fill="#f59e0b"/>
+      <text x="190" y="21.5" fill="#fef3c7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">Modular DDD</text>
+
+      <!-- Pill 3 -->
+      <rect x="308" y="0" width="166" height="34" rx="8" fill="#132524" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+      <circle cx="325" cy="17" r="3.5" fill="#34d399"/>
+      <text x="336" y="21.5" fill="#d1fae5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">Local-First WASM</text>
+    </g>
+  </g>
+
+  <!-- Right Column: Geometal 5-Subdomain Topology Schematic (x=725..1152) -->
+  <g>
+    <rect x="724" y="26" width="428" height="268" rx="12" fill="#09101c" fill-opacity="0.88" stroke="#243247" stroke-width="1.2"/>
+    <text x="744" y="50" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">ECOSYSTEM TOPOLOGY · v3.0</text>
+    <circle cx="1128" cy="46" r="4" fill="#22c55e"/>
+
+    <!-- Topology Connectors (drawn behind nodes) -->
+    <g stroke="#334155" stroke-width="1.6" fill="none">
+      <!-- Hub to Bus -->
+      <line x1="938" y1="108" x2="938" y2="128" stroke="#38bdf8" stroke-opacity="0.75"/>
+      <!-- Bus Row 1 -->
+      <path d="M 818 148 L 818 128 L 1058 128 L 1058 148" stroke="#38bdf8" stroke-opacity="0.55"/>
+      <line x1="938" y1="128" x2="938" y2="148" stroke="#38bdf8" stroke-opacity="0.55"/>
+      <!-- Bus Row 2 -->
+      <path d="M 874 224 L 874 206 L 1010 206 L 1010 224" stroke="#f59e0b" stroke-opacity="0.55"/>
+      <line x1="938" y1="194" x2="938" y2="206" stroke="#f59e0b" stroke-opacity="0.55"/>
+    </g>
+
+    <!-- Core Hub Node -->
+    <rect x="808" y="66" width="260" height="42" rx="8" fill="#132238" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="938" y="85" text-anchor="middle" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700">Unified SSO + Rust Core</text>
+    <text x="938" y="100" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">Axum · JWT · PostgreSQL</text>
+
+    <!-- Row 1 Nodes (Portal, Docs, Arch) -->
+    <rect x="766" y="148" width="104" height="46" rx="8" fill="#111c2d" stroke="#334155" stroke-width="1.2"/>
+    <text x="818" y="168" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Portal</text>
+    <text x="818" y="184" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">3D Hub</text>
+
+    <rect x="886" y="148" width="104" height="46" rx="8" fill="#111c2d" stroke="#334155" stroke-width="1.2"/>
+    <text x="938" y="168" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Docs</text>
+    <text x="938" y="184" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Patterns</text>
+
+    <rect x="1006" y="148" width="104" height="46" rx="8" fill="#111c2d" stroke="#334155" stroke-width="1.2"/>
+    <text x="1058" y="168" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Arch</text>
+    <text x="1058" y="184" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">ADR Vault</text>
+
+    <!-- Row 2 Nodes (Tools, Insight) -->
+    <rect x="812" y="224" width="124" height="48" rx="8" fill="#161f2b" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="874" y="245" text-anchor="middle" fill="#fef3c7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Tools</text>
+    <text x="874" y="261" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">14 WASM Apps</text>
+
+    <rect x="948" y="224" width="124" height="48" rx="8" fill="#161f2b" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="1010" y="245" text-anchor="middle" fill="#fef3c7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700">Insight</text>
+    <text x="1010" y="261" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">28 MCP Tools</text>
+  </g>
+</svg>

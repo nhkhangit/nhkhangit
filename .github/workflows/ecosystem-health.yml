@@ -1,0 +1,36 @@
+name: Geometal Ecosystem Health Check
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-ecosystem-status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Geometal subdomains and sync metrics
+        run: python scripts/update_status.py
+
+      - name: Commit and push only if status or metrics changed
+        run: |
+          if git diff --quiet README.md assets/highlights-dark.svg assets/highlights-light.svg; then
+            echo "No status or metric changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/highlights-dark.svg assets/highlights-light.svg
+          git commit -m "chore(profile): sync live ecosystem status"
+          git push
