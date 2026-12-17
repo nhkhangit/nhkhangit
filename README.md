@@ -24,14 +24,16 @@
 - Obsessed with lean infrastructure: running multi-subdomain production stacks cleanly under `1 GB RAM` with Unified JWT SSO and zero-trust data clarity.
 - Sharing Architecture Decision Records (ADRs), trade-off analyses, and zero-server WebAssembly developer utilities freely for the engineering community.
 
-### Featured Open-Source Blueprints
+### Featured 6-Layer Solution Architect Stack
 
-| Repository | Architectural Focus | CI Status |
-| :--- | :--- | :---: |
-| [`geometal-adr-vault`](https://github.com/nhkhangit/geometal-adr-vault) | Architecture Decision Records (ADRs) & Mermaid System Blueprints | [![ADR CI](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml/badge.svg)](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml) |
-| [`rust-modular-ddd-blueprint`](https://github.com/nhkhangit/rust-modular-ddd-blueprint) | Plug-and-Play Modular DDD in Rust (Axum + Cargo Feature Flags) | [![Rust CI](https://github.com/nhkhangit/rust-modular-ddd-blueprint/actions/workflows/rust-ci.yml/badge.svg)](https://github.com/nhkhangit/rust-modular-ddd-blueprint/actions/workflows/rust-ci.yml) |
-| [`wasm-dev-workbench`](https://github.com/nhkhangit/wasm-dev-workbench) | Local-First Rust WebAssembly Utilities (JWT, SHA-256, JSON Diff) | [![WASM CI](https://github.com/nhkhangit/wasm-dev-workbench/actions/workflows/wasm-ci.yml/badge.svg)](https://github.com/nhkhangit/wasm-dev-workbench/actions/workflows/wasm-ci.yml) |
-| [`python-mcp-architect-kit`](https://github.com/nhkhangit/python-mcp-architect-kit) | Modular DDD Starter for FastAPI & Model Context Protocol (MCP) | [![Python CI](https://github.com/nhkhangit/python-mcp-architect-kit/actions/workflows/python-ci.yml/badge.svg)](https://github.com/nhkhangit/python-mcp-architect-kit/actions/workflows/python-ci.yml) |
+| Layer | Repository | Architectural Focus | CI Status |
+| :---: | :--- | :--- | :---: |
+| **L1 · Governance** | [`geometal-adr-vault`](https://github.com/nhkhangit/geometal-adr-vault) | Architecture Decision Records (ADRs) & Mermaid System Blueprints | [![ADR CI](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml/badge.svg)](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml) |
+| **L2 · Backend DDD** | [`rust-modular-ddd-blueprint`](https://github.com/nhkhangit/rust-modular-ddd-blueprint) | Plug-and-Play Modular DDD in Rust (Axum + Cargo Feature Flags) | [![Rust CI](https://github.com/nhkhangit/rust-modular-ddd-blueprint/actions/workflows/rust-ci.yml/badge.svg)](https://github.com/nhkhangit/rust-modular-ddd-blueprint/actions/workflows/rust-ci.yml) |
+| **L3 · Client WASM** | [`wasm-dev-workbench`](https://github.com/nhkhangit/wasm-dev-workbench) | Local-First Rust WebAssembly Utilities (JWT, SHA-256, JSON Diff) | [![WASM CI](https://github.com/nhkhangit/wasm-dev-workbench/actions/workflows/wasm-ci.yml/badge.svg)](https://github.com/nhkhangit/wasm-dev-workbench/actions/workflows/wasm-ci.yml) |
+| **L4 · AI & MCP** | [`python-mcp-architect-kit`](https://github.com/nhkhangit/python-mcp-architect-kit) | Modular DDD Starter for FastAPI & Model Context Protocol (MCP) | [![Python CI](https://github.com/nhkhangit/python-mcp-architect-kit/actions/workflows/python-ci.yml/badge.svg)](https://github.com/nhkhangit/python-mcp-architect-kit/actions/workflows/python-ci.yml) |
+| **L5 · Security & SSO** | [`unified-jwt-sso-gateway`](https://github.com/nhkhangit/unified-jwt-sso-gateway) | Zero-Dependency Go Cross-Subdomain JWT SSO & Rate Limiting Gateway | [![Go CI](https://github.com/nhkhangit/unified-jwt-sso-gateway/actions/workflows/go-ci.yml/badge.svg)](https://github.com/nhkhangit/unified-jwt-sso-gateway/actions/workflows/go-ci.yml) |
+| **L6 · Infra & FinOps** | [`sub1gb-vps-infra-kit`](https://github.com/nhkhangit/sub1gb-vps-infra-kit) | Sub-1GB VPS Blueprint (Nginx, systemd, PostgreSQL Tuning & Budget Gate) | [![Infra CI](https://github.com/nhkhangit/sub1gb-vps-infra-kit/actions/workflows/infra-ci.yml/badge.svg)](https://github.com/nhkhangit/sub1gb-vps-infra-kit/actions/workflows/infra-ci.yml) |
 
 ### The Geometal Ecosystem
 
