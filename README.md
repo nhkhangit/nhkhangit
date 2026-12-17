@@ -21,21 +21,21 @@
 
 - **Event-Driven OpenAPI:** Idempotent partner gateways, Apache Kafka transactional outbox, and HMAC webhooks (`Java 17`, `PostgreSQL`).
 - **Real-Time Streaming & ML:** Stateful sliding-window rules (`Apache Flink`, `PySpark`) paired with low-latency tree scoring (`XGBoost`).
-- **Enterprise GenAI & MCP:** ACL-scoped Hybrid RAG (`AWS Bedrock`, `Milvus`, `LangChain`, `Cohere`), voice workflows, and `MCP` tool runtimes.
+- **Enterprise GenAI, A2A & MCP:** Multi-agent A2A v1.0 orchestration, MCP 2025-03-26 tool runtimes, full-duplex Voice AI, and ACL-scoped Hybrid RAG (`AWS Bedrock`, `Milvus`, `LangChain`, `Cohere`).
 - **Cloud-Native Zero-Trust:** Hardened workloads on `AWS EKS` with `Calico` default-deny network policies, `Jenkins`, and `Grafana`.
 
 ### Featured Architecture Blueprints
 
 | Domain | Repository | Architectural Focus | CI |
 | :--- | :--- | :--- | :---: |
+| **Enterprise AI Fabric** | [`agentmesh-enterprise`](https://github.com/nhkhangit/agentmesh-enterprise) | Unified A2A v1.0, MCP 2025-03-26, Voice AI & Pluggable Adapters | [![CI](https://img.shields.io/github/actions/workflow/status/nhkhangit/agentmesh-enterprise/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/nhkhangit/agentmesh-enterprise/actions/workflows/ci.yml) |
 | **Event-Driven OpenAPI** | [`event-driven-openapi-blueprint`](https://github.com/nhkhangit/event-driven-openapi-blueprint) | Idempotency-Key SHA-256 Store, Kafka Outbox & Webhooks | [![CI](https://img.shields.io/github/actions/workflow/status/nhkhangit/event-driven-openapi-blueprint/java-ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/nhkhangit/event-driven-openapi-blueprint/actions/workflows/java-ci.yml) |
 | **Streaming & ML** | [`realtime-streaming-ml-blueprint`](https://github.com/nhkhangit/realtime-streaming-ml-blueprint) | Keyed Sliding-Window Rules (`Flink`) & Online ML Scoring | [![CI](https://img.shields.io/github/actions/workflow/status/nhkhangit/realtime-streaming-ml-blueprint/streaming-ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/actions/workflows/streaming-ci.yml) |
 | **Enterprise GenAI** | [`enterprise-rag-bedrock-milvus-kit`](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit) | Milvus Scalar ACLs, Hybrid RRF, Rerank & Bedrock Routing | [![CI](https://img.shields.io/github/actions/workflow/status/nhkhangit/enterprise-rag-bedrock-milvus-kit/rag-ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit/actions/workflows/rag-ci.yml) |
 | **Cloud & Zero-Trust** | [`aws-eks-calico-security-blueprint`](https://github.com/nhkhangit/aws-eks-calico-security-blueprint) | AWS EKS + Calico Default-Deny, Non-Root Pods & Grafana | [![CI](https://img.shields.io/github/actions/workflow/status/nhkhangit/aws-eks-calico-security-blueprint/eks-policy-ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/nhkhangit/aws-eks-calico-security-blueprint/actions/workflows/eks-policy-ci.yml) |
 | **ADRs & Post-Mortems** | [`geometal-adr-vault`](https://github.com/nhkhangit/geometal-adr-vault) | Architecture Decision Records, Benchmarks & Post-Mortems | [![CI](https://img.shields.io/github/actions/workflow/status/nhkhangit/geometal-adr-vault/adr-ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml) |
-| **Agentic AI & MCP** | [`python-mcp-architect-kit`](https://github.com/nhkhangit/python-mcp-architect-kit) | Modular DDD Starter for FastAPI & MCP Servers | [![CI](https://img.shields.io/github/actions/workflow/status/nhkhangit/python-mcp-architect-kit/python-ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/nhkhangit/python-mcp-architect-kit/actions/workflows/python-ci.yml) |
 
-> **More Blueprints:** [`rust-modular-ddd`](https://github.com/nhkhangit/rust-modular-ddd-blueprint) · [`wasm-workbench`](https://github.com/nhkhangit/wasm-dev-workbench) · [`jwt-sso-gateway`](https://github.com/nhkhangit/unified-jwt-sso-gateway) · [`sub1gb-vps-infra`](https://github.com/nhkhangit/sub1gb-vps-infra-kit)
+> **More Blueprints:** [`python-mcp-architect-kit`](https://github.com/nhkhangit/python-mcp-architect-kit) · [`rust-modular-ddd`](https://github.com/nhkhangit/rust-modular-ddd-blueprint) · [`wasm-workbench`](https://github.com/nhkhangit/wasm-dev-workbench) · [`jwt-sso-gateway`](https://github.com/nhkhangit/unified-jwt-sso-gateway) · [`sub1gb-vps-infra`](https://github.com/nhkhangit/sub1gb-vps-infra-kit)
 
 ### Live Ecosystem & Latest ADRs
 
@@ -60,7 +60,7 @@
 ### Core Stack
 
 - **Backend & Messaging:** `Java 17` · `Python` · `Apache Kafka` · `PostgreSQL` · `Oracle`
-- **Streaming, Data & AI:** `Apache Flink` · `PySpark` · `XGBoost` · `AWS Bedrock` · `Milvus` · `LangChain` · `Cohere` · `MCP`
+- **Streaming, Data & AI:** `Apache Flink` · `PySpark` · `XGBoost` · `AWS Bedrock` · `Milvus` · `LangChain` · `Cohere` · `A2A v1.0` · `MCP`
 - **Cloud, Security & Systems:** `AWS EKS` · `Calico Zero-Trust` · `Docker` · `Jenkins` · `Grafana` · `Rust / WASM` · `Go`
 
 <p align="center">
