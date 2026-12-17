@@ -54,6 +54,7 @@
 - [`ADR-0002`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0002-unified-jwt-sso-across-subdomains.md) — Unified Cookie/JWT SSO Across Five Subdomains
 - [`ADR-0003`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0003-sub-1gb-vps-memory-budgeting.md) — Sub-1GB VPS Memory Budgeting & Process Isolation
 - [`ADR-0004`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0004-local-first-rust-wasm-privacy-boundary.md) — Local-First Rust WebAssembly Privacy Boundary
+- [`ADR-0005`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0005-hybrid-rag-and-ai-consent-governance.md) — Hybrid RAG Streaming & Explicit AI Consent Governance
 <!-- ADR_FEED:END -->
 
 ### Core Architecture & Tech Stack
