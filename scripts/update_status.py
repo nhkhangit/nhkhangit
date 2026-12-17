@@ -1,4 +1,4 @@
-"""Sync live Geometal ecosystem status & public repo count into README and highlight SVGs."""
+"""Sync live Geometal ecosystem status, ADR feed, & public repo count into README and SVGs."""
 
 from __future__ import annotations
 
@@ -65,10 +65,9 @@ def check_url(url: str) -> str:
         return "🟡 Checking"
 
 
-def fetch_public_repo_count(username: str = "nhkhangit") -> int | None:
-    """Fetch public repository count from GitHub API."""
+def fetch_json(url: str) -> object | None:
     req = urllib.request.Request(
-        f"https://api.github.com/users/{username}",
+        url,
         headers={
             "User-Agent": "nhkhangit-ecosystem-health/1.0",
             "Accept": "application/vnd.github+json",
@@ -76,35 +75,97 @@ def fetch_public_repo_count(username: str = "nhkhangit") -> int | None:
     )
     try:
         with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            count = data.get("public_repos")
-            return int(count) if isinstance(count, int) else None
+            return json.loads(resp.read().decode("utf-8"))
     except Exception:
         return None
 
 
-def update_readme_table(statuses: list[tuple[str, str, str, str, str]]) -> bool:
-    """Update the ecosystem status block in README.md only if content changed."""
+def fetch_public_repo_count(username: str = "nhkhangit") -> int | None:
+    data = fetch_json(f"https://api.github.com/users/{username}")
+    if isinstance(data, dict) and isinstance(data.get("public_repos"), int):
+        return int(data["public_repos"])
+    return None
+
+
+def fetch_latest_adrs(limit: int = 5) -> list[tuple[str, str, str]]:
+    """Fetch latest ADR entries from nhkhangit/geometal-adr-vault."""
+    items = fetch_json(
+        "https://api.github.com/repos/nhkhangit/geometal-adr-vault/contents/docs/adr"
+    )
+    if not isinstance(items, list):
+        return []
+
+    adr_files = sorted(
+        (
+            item
+            for item in items
+            if isinstance(item, dict)
+            and isinstance(item.get("name"), str)
+            and re.fullmatch(r"\d{4}-[a-z0-9-]+\.md", item["name"])
+            and item["name"] != "0000-template.md"
+        ),
+        key=lambda x: x["name"],
+    )[-limit:]
+
+    entries: list[tuple[str, str, str]] = []
+    for item in adr_files:
+        name = item["name"]
+        num = name.split("-", 1)[0]
+        slug_words = name[:-3].split("-", 1)[1].replace("-", " ").title()
+        raw_url = item.get("download_url")
+        title = slug_words
+        if isinstance(raw_url, str):
+            try:
+                req = urllib.request.Request(
+                    raw_url, headers={"User-Agent": "nhkhangit-ecosystem-health/1.0"}
+                )
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    first_line = resp.read(256).decode("utf-8", errors="ignore").splitlines()[0]
+                    title = re.sub(r"^#\s*ADR-\d+:\s*", "", first_line).strip() or slug_words
+            except Exception:
+                pass
+        html_url = item.get(
+            "html_url",
+            f"https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/{name}",
+        )
+        entries.append((f"ADR-{num}", title, str(html_url)))
+    return entries
+
+
+def replace_block(text: str, marker: str, inner_lines: list[str]) -> str:
+    replacement = (
+        f"<!-- {marker}:START -->\n" + "\n".join(inner_lines) + f"\n<!-- {marker}:END -->"
+    )
+    updated, count = re.subn(
+        rf"<!-- {marker}:START -->.*?<!-- {marker}:END -->",
+        replacement,
+        text,
+        flags=re.DOTALL,
+    )
+    return updated if count > 0 else text
+
+
+def update_readme(
+    statuses: list[tuple[str, str, str, str, str]],
+    adrs: list[tuple[str, str, str]],
+) -> bool:
+    """Update ecosystem status and ADR feed blocks in README.md only when changed."""
     content = README_PATH.read_text(encoding="utf-8")
-    rows = [
+    updated = content
+
+    eco_rows = [
         "| Subdomain | Bounded Context & Use Case | Core Engine | Status |",
         "| :--- | :--- | :--- | :---: |",
     ]
     for host, url, desc, engine, status in statuses:
-        rows.append(f"| [`{host}`]({url}) | {desc} | `{engine}` | {status} |")
+        eco_rows.append(f"| [`{host}`]({url}) | {desc} | `{engine}` | {status} |")
+    updated = replace_block(updated, "ECOSYSTEM_STATUS", eco_rows)
 
-    replacement = (
-        "<!-- ECOSYSTEM_STATUS:START -->\n"
-        + "\n".join(rows)
-        + "\n<!-- ECOSYSTEM_STATUS:END -->"
-    )
-    updated, n = re.subn(
-        r"<!-- ECOSYSTEM_STATUS:START -->.*?<!-- ECOSYSTEM_STATUS:END -->",
-        replacement,
-        content,
-        flags=re.DOTALL,
-    )
-    if n == 0 or updated == content:
+    if adrs:
+        adr_lines = [f"- [`{adr_id}`]({url}) — {title}" for adr_id, title, url in adrs]
+        updated = replace_block(updated, "ADR_FEED", adr_lines)
+
+    if updated == content:
         return False
     README_PATH.write_text(updated, encoding="utf-8")
     return True
@@ -146,9 +207,10 @@ def main() -> None:
         print(f"{host}: {status}")
 
     public_repos = fetch_public_repo_count()
-    print(f"public_repos: {public_repos}")
+    adrs = fetch_latest_adrs()
+    print(f"public_repos: {public_repos}, adrs_fetched: {len(adrs)}")
 
-    readme_changed = update_readme_table(statuses)
+    readme_changed = update_readme(statuses, adrs)
     svg_changed = update_highlight_svgs(public_repos, live_count)
     print(f"readme_changed={readme_changed}, svg_changed={svg_changed}")
 

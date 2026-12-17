@@ -24,6 +24,15 @@
 - Obsessed with lean infrastructure: running multi-subdomain production stacks cleanly under `1 GB RAM` with Unified JWT SSO and zero-trust data clarity.
 - Sharing Architecture Decision Records (ADRs), trade-off analyses, and zero-server WebAssembly developer utilities freely for the engineering community.
 
+### Featured Open-Source Blueprints
+
+| Repository | Architectural Focus | CI Status |
+| :--- | :--- | :---: |
+| [`geometal-adr-vault`](https://github.com/nhkhangit/geometal-adr-vault) | Architecture Decision Records (ADRs) & Mermaid System Blueprints | [![ADR CI](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml/badge.svg)](https://github.com/nhkhangit/geometal-adr-vault/actions/workflows/adr-ci.yml) |
+| [`rust-modular-ddd-blueprint`](https://github.com/nhkhangit/rust-modular-ddd-blueprint) | Plug-and-Play Modular DDD in Rust (Axum + Cargo Feature Flags) | [![Rust CI](https://github.com/nhkhangit/rust-modular-ddd-blueprint/actions/workflows/rust-ci.yml/badge.svg)](https://github.com/nhkhangit/rust-modular-ddd-blueprint/actions/workflows/rust-ci.yml) |
+| [`wasm-dev-workbench`](https://github.com/nhkhangit/wasm-dev-workbench) | Local-First Rust WebAssembly Utilities (JWT, SHA-256, JSON Diff) | [![WASM CI](https://github.com/nhkhangit/wasm-dev-workbench/actions/workflows/wasm-ci.yml/badge.svg)](https://github.com/nhkhangit/wasm-dev-workbench/actions/workflows/wasm-ci.yml) |
+| [`python-mcp-architect-kit`](https://github.com/nhkhangit/python-mcp-architect-kit) | Modular DDD Starter for FastAPI & Model Context Protocol (MCP) | [![Python CI](https://github.com/nhkhangit/python-mcp-architect-kit/actions/workflows/python-ci.yml/badge.svg)](https://github.com/nhkhangit/python-mcp-architect-kit/actions/workflows/python-ci.yml) |
+
 ### The Geometal Ecosystem
 
 <!-- ECOSYSTEM_STATUS:START -->
@@ -35,6 +44,15 @@
 | [`tools.geometal.store`](https://tools.geometal.store) | 14 Local-First Dev & Architect Tools (Crypto, JWT, Diff, Estimator) | `Rust WebAssembly` | 🟢 Live |
 | [`insight.geometal.store`](https://insight.geometal.store) | Living Product Case Study · Enterprise Ops + 28 MCP Tools | `Python FastAPI + MCP` | 🟢 Live |
 <!-- ECOSYSTEM_STATUS:END -->
+
+### Latest Architecture Decision Records
+
+<!-- ADR_FEED:START -->
+- [`ADR-0001`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0001-polyglot-modular-ddd-rust-python.md) — Polyglot Modular DDD with Rust Axum & Python FastAPI
+- [`ADR-0002`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0002-unified-jwt-sso-across-subdomains.md) — Unified Cookie/JWT SSO Across Five Subdomains
+- [`ADR-0003`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0003-sub-1gb-vps-memory-budgeting.md) — Sub-1GB VPS Memory Budgeting & Process Isolation
+- [`ADR-0004`](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0004-local-first-rust-wasm-privacy-boundary.md) — Local-First Rust WebAssembly Privacy Boundary
+<!-- ADR_FEED:END -->
 
 ### Core Architecture & Tech Stack
 
@@ -59,5 +77,3 @@
     <img src="https://github.com/nhkhangit/nhkhangit/actions/workflows/ecosystem-health.yml/badge.svg" alt="Geometal Ecosystem Health Check" />
   </a>
 </p>
-
-<!-- Profile README activated -->
