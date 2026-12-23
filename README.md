@@ -11,11 +11,17 @@
 <p align="center">
   <a href="https://geometal.store">Portal</a> ·
   <a href="https://arch.geometal.store">Architecture Vault</a> ·
-  <a href="https://docs.geometal.store">Tech Docs</a> ·
+  <a href="https://sa.geometal.store">SA Hub</a> ·
   <a href="https://tools.geometal.store">14 WASM Tools</a> ·
-  <a href="https://insight.geometal.store">InsightManager</a> ·
+  <a href="https://insight.geometal.store/insight/">InsightManager</a> ·
   <a href="mailto:info@geometal.store">info@geometal.store</a>
 </p>
+
+### System Design practice in Vietnamese
+
+Two customers want the last item. Four API servers accept orders. Which database operation lets one customer reserve it, and what happens if the payment arrives after the hold expires?
+
+[Try the three-question flash sale interview](https://geometal.store/system-design/flash-sale) · [Browse all eight scenarios](https://geometal.store/system-design)
 
 ### Core Architecture Focus
 
@@ -42,11 +48,11 @@
 <!-- ECOSYSTEM_STATUS:START -->
 | Subdomain | Bounded Context & Use Case | Core Engine | Status |
 | :--- | :--- | :--- | :---: |
-| [`geometal.store`](https://geometal.store) | Main Portal · 3D System Topology · Unified SSO | `Rust Axum + React 3D` | 🟢 Live |
-| [`docs.geometal.store`](https://docs.geometal.store) | Technical Docs · Design Patterns · AI Tutor Bot | `Rust mod-knowledge + RAG` | 🟢 Live |
+| [`geometal.store`](https://geometal.store) | Daily System Design interviews · 3D topology · Unified SSO | `Rust Axum + React 3D` | 🟢 Live |
+| [`sa.geometal.store`](https://sa.geometal.store) | Solution Architect roadmap · Lessons and labs | `Rust mod-knowledge + RAG` | 🟢 Live |
 | [`arch.geometal.store`](https://arch.geometal.store) | Visual System Architecture Gallery · Mermaid & ADRs | `Rust mod-architecture` | 🟢 Live |
 | [`tools.geometal.store`](https://tools.geometal.store) | 14 Local-First Dev & Architect Tools | `Rust WebAssembly` | 🟢 Live |
-| [`insight.geometal.store`](https://insight.geometal.store) | Living Product Case Study · Enterprise Ops + 28 MCP Tools | `Python FastAPI + MCP` | 🟢 Live |
+| [`insight.geometal.store`](https://insight.geometal.store/insight/) | Living Product Case Study · Enterprise Ops + 28 MCP Tools | `Python FastAPI + MCP` | 🟢 Live |
 <!-- ECOSYSTEM_STATUS:END -->
 
 <!-- ADR_FEED:START -->

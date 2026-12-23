@@ -19,13 +19,13 @@ SUBDOMAINS = [
     (
         "geometal.store",
         "https://geometal.store",
-        "Main Portal · 3D System Topology · Unified SSO",
+        "Daily System Design interviews · 3D topology · Unified SSO",
         "Rust Axum + React 3D",
     ),
     (
-        "docs.geometal.store",
-        "https://docs.geometal.store",
-        "Technical Docs · Design Patterns · AI Tutor Bot",
+        "sa.geometal.store",
+        "https://sa.geometal.store",
+        "Solution Architect roadmap · Lessons and labs",
         "Rust mod-knowledge + RAG",
     ),
     (
@@ -42,7 +42,7 @@ SUBDOMAINS = [
     ),
     (
         "insight.geometal.store",
-        "https://insight.geometal.store",
+        "https://insight.geometal.store/insight/",
         "Living Product Case Study · Enterprise Ops + 28 MCP Tools",
         "Python FastAPI + MCP",
     ),
