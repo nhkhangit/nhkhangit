@@ -12,7 +12,7 @@
   <a href="https://geometal.store">Portal</a> ·
   <a href="https://arch.geometal.store">Architecture Vault</a> ·
   <a href="https://sa.geometal.store">SA Hub</a> ·
-  <a href="https://tools.geometal.store">14 WASM Tools</a> ·
+  <a href="https://tools.geometal.store">Developer Tools</a> ·
   <a href="https://insight.geometal.store/insight/">InsightManager</a> ·
   <a href="mailto:info@geometal.store">info@geometal.store</a>
 </p>
@@ -23,7 +23,7 @@ Two customers want the last item. Four API servers accept orders. Which database
 
 [Try the three-question flash sale interview](https://geometal.store/system-design/flash-sale) · [Browse all eight scenarios](https://geometal.store/system-design)
 
-For a coding exercise, [turn a CSV inventory into JSON in Python 3.12](https://geometal.store/courses/3/doc-csv-xuat-json). Handle a quoted product name with a comma, then check the output in your browser. [Start a 25-minute focus session](https://insight.geometal.store/insight/pomodoro.html).
+For a coding exercise, [turn a CSV inventory into JSON in Python 3.12](https://geometal.store/courses/3/doc-csv-xuat-json). Try a quoted product name with a comma, then [check for duplicate IDs and blank cells in the CSV converter](https://tools.geometal.store/csv-json). [Start a 25-minute focus session](https://insight.geometal.store/insight/pomodoro.html).
 
 ### Core Architecture Focus
 
@@ -53,7 +53,7 @@ For a coding exercise, [turn a CSV inventory into JSON in Python 3.12](https://g
 | [`geometal.store`](https://geometal.store) | Daily System Design interviews · 3D topology · Unified SSO | `Rust Axum + React 3D` | 🟢 Live |
 | [`sa.geometal.store`](https://sa.geometal.store) | Solution Architect roadmap · Lessons and labs | `Rust mod-knowledge + RAG` | 🟢 Live |
 | [`arch.geometal.store`](https://arch.geometal.store) | Visual System Architecture Gallery · Mermaid & ADRs | `Rust mod-architecture` | 🟢 Live |
-| [`tools.geometal.store`](https://tools.geometal.store) | 14 Local-First Dev & Architect Tools | `Rust WebAssembly` | 🟢 Live |
+| [`tools.geometal.store`](https://tools.geometal.store) | CSV and JSON conversion · Mermaid editor · Developer tools | `Web Workers + Rust WASM` | 🟢 Live |
 | [`insight.geometal.store`](https://insight.geometal.store/insight/) | Living Product Case Study · Enterprise Ops + 28 MCP Tools | `Python FastAPI + MCP` | 🟢 Live |
 <!-- ECOSYSTEM_STATUS:END -->
 

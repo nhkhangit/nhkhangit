@@ -37,8 +37,8 @@ SUBDOMAINS = [
     (
         "tools.geometal.store",
         "https://tools.geometal.store",
-        "14 Local-First Dev & Architect Tools",
-        "Rust WebAssembly",
+        "CSV and JSON conversion · Mermaid editor · Developer tools",
+        "Web Workers + Rust WASM",
     ),
     (
         "insight.geometal.store",
