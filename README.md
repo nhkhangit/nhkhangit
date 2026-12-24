@@ -17,11 +17,13 @@
   <a href="mailto:info@geometal.store">info@geometal.store</a>
 </p>
 
-### System Design practice in Vietnamese
+### System Design and Python practice in Vietnamese
 
 Two customers want the last item. Four API servers accept orders. Which database operation lets one customer reserve it, and what happens if the payment arrives after the hold expires?
 
 [Try the three-question flash sale interview](https://geometal.store/system-design/flash-sale) · [Browse all eight scenarios](https://geometal.store/system-design)
+
+For a coding exercise, [turn a CSV inventory into JSON in Python 3.12](https://geometal.store/courses/3/doc-csv-xuat-json). Handle a quoted product name with a comma, then check the output in your browser. [Start a 25-minute focus session](https://insight.geometal.store/insight/pomodoro.html).
 
 ### Core Architecture Focus
 
