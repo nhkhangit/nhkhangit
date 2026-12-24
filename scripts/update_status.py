@@ -15,37 +15,18 @@ HIGHLIGHT_SVGS = [
     ROOT / "assets" / "highlights-light.svg",
 ]
 
-SUBDOMAINS = [
-    (
-        "geometal.store",
-        "https://geometal.store",
-        "Daily System Design interviews · 3D topology · Unified SSO",
-        "Rust Axum + React 3D",
-    ),
-    (
-        "sa.geometal.store",
-        "https://sa.geometal.store",
-        "Solution Architect roadmap · Lessons and labs",
-        "Rust mod-knowledge + RAG",
-    ),
-    (
-        "arch.geometal.store",
-        "https://arch.geometal.store",
-        "Visual System Architecture Gallery · Mermaid & ADRs",
-        "Rust mod-architecture",
-    ),
-    (
-        "tools.geometal.store",
-        "https://tools.geometal.store",
-        "CSV and JSON conversion · Mermaid editor · Developer tools",
-        "Web Workers + Rust WASM",
-    ),
-    (
-        "insight.geometal.store",
-        "https://insight.geometal.store/insight/",
-        "Living Product Case Study · Enterprise Ops + 28 MCP Tools",
-        "Python FastAPI + MCP",
-    ),
+PUBLIC_PAGES = [
+    ("Geometal Portal", "https://geometal.store/"),
+    ("SA Hub", "https://sa.geometal.store/"),
+    ("Architecture Studio", "https://arch.geometal.store/"),
+    ("Geometal Tools", "https://tools.geometal.store/"),
+    ("RequestLab", "https://requestlab.geometal.store/"),
+    ("PG Doctor", "https://pg.geometal.store/"),
+    ("Webhook Chaos", "https://webhook.geometal.store/"),
+    ("MCP Shield", "https://mcp.geometal.store/"),
+    ("InsightManager", "https://insight.geometal.store/insight/"),
+    ("AgentMesh", "https://agentmesh.geometal.store/"),
+    ("Geometal Games", "https://games.geometal.store/"),
 ]
 
 
@@ -147,7 +128,7 @@ def replace_block(text: str, marker: str, inner_lines: list[str]) -> str:
 
 
 def update_readme(
-    statuses: list[tuple[str, str, str, str, str]],
+    statuses: list[tuple[str, str, str]],
     adrs: list[tuple[str, str, str]],
 ) -> bool:
     """Update ecosystem status and ADR feed blocks in README.md only when changed."""
@@ -155,11 +136,11 @@ def update_readme(
     updated = content
 
     eco_rows = [
-        "| Subdomain | Bounded Context & Use Case | Core Engine | Status |",
-        "| :--- | :--- | :--- | :---: |",
+        "| Service | HTTP |",
+        "| --- | --- |",
     ]
-    for host, url, desc, engine, status in statuses:
-        eco_rows.append(f"| [`{host}`]({url}) | {desc} | `{engine}` | {status} |")
+    for service, url, status in statuses:
+        eco_rows.append(f"| [{service}]({url}) | {status} |")
     updated = replace_block(updated, "ECOSYSTEM_STATUS", eco_rows)
 
     if adrs:
@@ -210,12 +191,12 @@ def update_highlight_svgs(
 def main() -> None:
     statuses = []
     live_count = 0
-    for host, url, desc, engine in SUBDOMAINS:
+    for service, url in PUBLIC_PAGES:
         status = check_url(url)
         if "Live" in status:
             live_count += 1
-        statuses.append((host, url, desc, engine, status))
-        print(f"{host}: {status}")
+        statuses.append((service, url, status))
+        print(f"{service}: {status}")
 
     public_repos = fetch_public_repo_count()
     adr_total, adrs = fetch_adrs()
