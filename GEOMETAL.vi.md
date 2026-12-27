@@ -10,67 +10,66 @@ Tôi có **5 năm kinh nghiệm trong ngành CNTT** và hiện là **Kiến trú
 
 | Lĩnh vực | Kỹ năng và ví dụ thực hành |
 | --- | --- |
-| **Kiến trúc giải pháp** | [Thiết kế hệ thống](https://geometal.store/system-design) · Hệ thống phân tán · [Microservices](https://arch.geometal.store/blueprints/saga-pattern-orchestration-vs-choreography-microservices) · [Domain-Driven Design (DDD)](https://github.com/nhkhangit/rust-modular-ddd-blueprint) |
-| **Tích hợp hệ thống** | [Kiến trúc hướng sự kiện](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0006-idempotent-event-driven-apis-with-outbox.md) · REST API · [OpenAPI](https://github.com/nhkhangit/event-driven-openapi-blueprint/blob/main/openapi/partner-payments-v1.yaml) · Webhook · Transactional Outbox |
-| **Dữ liệu lớn** | [Xử lý luồng](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/lab/stream/src/main/java/store/geometal/Rewards.java) với Apache Kafka và Apache Flink · [Xử lý theo lô](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/lab/batch/src/main/java/store/geometal/Reconcile.java) với Apache Spark và Apache Iceberg |
-| **Ứng dụng AI** | AI tạo sinh · [Retrieval-Augmented Generation (RAG)](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit) · Cơ sở dữ liệu vector Milvus · [AI Agent](https://github.com/nhkhangit/agentmesh-enterprise) · [Model Context Protocol (MCP)](https://github.com/nhkhangit/agentmesh-rs) |
+| **Kiến trúc giải pháp** | [Thiết kế hệ thống](https://geometal.store/system-design) · Hệ thống phân tán · [Microservices](https://github.com/nhkhangit/rust-modular-ddd-blueprint/blob/main/bench/README.md#keep-one-writer-through-the-read-split) · [Domain-Driven Design (DDD)](https://github.com/nhkhangit/rust-modular-ddd-blueprint) |
+| **Tích hợp hệ thống** | [Kiến trúc hướng sự kiện](https://github.com/nhkhangit/event-driven-openapi-blueprint/blob/main/kafka/events-schema.json) · REST API · [OpenAPI](https://github.com/nhkhangit/agentmesh-rs/blob/main/crates/agentmesh-core/src/adapters/openapi.rs) · Webhook · [Transactional Outbox](https://github.com/nhkhangit/event-driven-openapi-blueprint/blob/main/src/main/java/com/geometal/openapi/events/OutboxPublisher.java) |
+| **Dữ liệu lớn** | [Xử lý luồng](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0007-dual-path-streaming-and-low-latency-ml-serving.md) với Apache Kafka và Apache Flink · [Xử lý theo lô](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/lab/batch/pom.xml#L11-L26) với Apache Spark và Apache Iceberg |
+| **Ứng dụng AI** | AI tạo sinh · [Retrieval-Augmented Generation (RAG)](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit/blob/main/src/enterprise_rag/retrieval/hybrid_retriever.py) · Cơ sở dữ liệu vector Milvus · [AI Agent](https://github.com/nhkhangit/agentmesh-rs/blob/main/crates/agentmesh-core/src/a2a/tracer.rs) · [Model Context Protocol (MCP)](https://github.com/nhkhangit/agentmesh-rs/blob/main/crates/agentmesh-core/src/mcp/protocol.rs) |
 | **Hạ tầng đám mây** | [AWS EKS và Kubernetes](https://github.com/nhkhangit/aws-eks-calico-security-blueprint) · [Docker](https://github.com/nhkhangit/agentmesh-rs/blob/main/docker-compose.yml) · [CI/CD với GitHub Actions](https://github.com/nhkhangit/agentmesh-rs/blob/main/.github/workflows/release.yml) · Prometheus · Grafana |
 
 ## Bài toán kiến trúc trên Geometal
 
-### Xử lý yêu cầu gửi lại từ đối tác
+### Cô lập lỗi khi một API phản hồi chậm
 
-Khi đối tác gửi lại yêu cầu vì quá thời gian chờ, [API mẫu](https://github.com/nhkhangit/event-driven-openapi-blueprint) trả về kết quả ban đầu nếu `Idempotency-Key` và nội dung đều khớp. Nếu đối tác dùng lại khóa nhưng thay đổi nội dung, API trả về `409 Conflict`. Tôi dùng [transactional outbox](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0006-idempotent-event-driven-apis-with-outbox.md) để ghi thay đổi nghiệp vụ và sự kiện trong cùng một giao dịch, sau đó gửi sự kiện sang Kafka.
+Trong AgentMesh, tôi cấu hình [bộ kết nối OpenAPI bằng Rust](https://github.com/nhkhangit/agentmesh-rs/blob/main/crates/agentmesh-core/src/adapters/openapi.rs) để chỉ gọi các máy chủ được phép và giới hạn thời gian chờ ở 5 giây. [Circuit breaker](https://github.com/nhkhangit/agentmesh-rs/blob/main/crates/agentmesh-core/src/governance/resilience.rs) theo dõi lỗi trên từng máy chủ. Nếu một máy chủ liên tục phản hồi quá chậm, bộ kết nối tạm ngừng gửi yêu cầu đến đó và vẫn tiếp tục gọi các máy chủ khác.
 
 <details>
-<summary>Thực hành với Rust · Một đơn hàng, ba lần báo giao thành công</summary>
+<summary>Thực hành với Rust · Vì sao API còn đủ tài nguyên mà yêu cầu vẫn phải chờ?</summary>
 
-Đối tác giao hàng gửi sự kiện `d1`. Cửa hàng đã cộng 10 điểm thì kết nối bị ngắt. Đối tác gửi lại `d1`, sau đó phát sinh `d2` cho cùng đơn. Nếu chỉ kiểm tra mã sự kiện, `d2` vẫn có thể khiến khách nhận thêm điểm.
-
-Tôi dùng hai khóa. Cặp `(cửa hàng, mã sự kiện)` ghi nhận thông báo đã xử lý. Cặp `(cửa hàng, mã đơn)` đảm bảo mỗi đơn chỉ được cộng điểm một lần. Trong bài Rust, ba thông báo chỉ cộng 10 điểm. Khi yêu cầu tiếp theo đổi thành 15 điểm, hệ thống báo xung đột để đối soát.
-
-1. Xác định điều cần giữ đúng kể cả khi đối tác gửi lại yêu cầu. [Bài System Design](https://geometal.store/system-design/webhook)
-2. Xem vì sao biên nhận, điểm thưởng và sự kiện chờ phát cần được ghi trong một giao dịch. [Bài học về outbox](https://sa.geometal.store/lessons/outbox-pattern-idempotency-key) · [Quyết định kiến trúc](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0006-idempotent-event-driven-apis-with-outbox.md)
-3. Đánh dấu thời điểm cơ sở dữ liệu đã ghi xong nhưng đối tác chưa nhận phản hồi. [Bản vẽ đối soát](https://arch.geometal.store/blueprints/vietqr-vnpay-webhook-idempotent-reconciliation-architecture) · [Sửa sơ đồ Mermaid](https://tools.geometal.store/mermaid-sandbox#mau=webhook)
-4. Chạy lại sự kiện và đọc từng kết quả. [Webhook Chaos](https://webhook.geometal.store/) · [Mã Rust](https://github.com/nhkhangit/geometal-tools-rs/blob/master/examples/one_order.rs)
+Trong [bài mô phỏng](https://github.com/nhkhangit/geometal-tools-rs/blob/master/examples/capacity_plan.rs), một khóa trong PostgreSQL chặn các lệnh ghi trong 2 giây. Các lệnh đang chờ khóa chiếm dần 40 kết nối còn trống. Khi hết kết nối, các yêu cầu mới phải xếp hàng ngay cả khi các máy chủ API vẫn đủ sức xử lý.
 
 ```sh
 git clone https://github.com/nhkhangit/geometal-tools-rs.git
 cd geometal-tools-rs
-cargo run --locked --example one_order
+cargo run --locked --example capacity_plan
 ```
 
-Thử khởi tạo lại `Ledger` sau mỗi lần nhận. Lịch sử trong bộ nhớ biến mất và phép kiểm tra lần gửi thứ hai sẽ thất bại. Với nhiều tiến trình, tôi đặt ràng buộc duy nhất cho khóa nghiệp vụ trong cơ sở dữ liệu. Mỗi bên nhận sự kiện từ outbox cũng phải xử lý được bản tin trùng.
+Theo dõi hai giá trị trong [hàm `lock_queue`](https://github.com/nhkhangit/geometal-tools-rs/blob/master/src/pg_doctor/mod.rs#L143-L159). `occupied` là số kết nối đang bị chiếm, còn `waiting_for_pool` là số yêu cầu đang chờ lấy kết nối. Bạn có thể thử thay đổi thời gian giữ khóa trong [PG Doctor](https://pg.geometal.store/) và quan sát khi nào hàng chờ bắt đầu tăng.
 
 </details>
 
 ### Khôi phục luồng dữ liệu sau sự cố
 
-Trong [bài thực hành Kafka và Flink](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/lab/README.md), tôi dừng một tiến trình Flink khi hệ thống đang cộng điểm cho khách hàng, rồi khôi phục từ checkpoint. Tôi dùng Spark để tính lại điểm theo lô từ dữ liệu gốc. Trong [lần chạy mẫu](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/lab/evidence/million.json), kết quả của hai cách xử lý khớp nhau ở từng sự kiện.
+Trong [bài thực hành Kafka và Flink](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/lab/replay.py#L57-L74), tôi dừng một tiến trình sau khi Flink lưu checkpoint. Khi khởi động lại, tôi so sánh các bộ đếm vừa khôi phục với giá trị đã lưu ở checkpoint đó. Sau đó, tôi dùng Spark tính lại kết quả từ các sự kiện gốc để kiểm tra xem có bản ghi nào bị thiếu hoặc lặp lại hay không.
 
 <details>
-<summary>Thực hành với dữ liệu đến muộn và đối soát theo lô</summary>
+<summary>Kết hợp xử lý theo luồng và theo lô</summary>
 
-Luồng Kafka cung cấp sự kiện mới cho cửa sổ tính theo từng khóa. Trong thiết kế chấm điểm, Flink cập nhật đặc trưng ngắn hạn và PySpark tính số liệu lịch sử theo lô. Hai luồng cần thống nhất cách tính đặc trưng và có ngưỡng chấp nhận dữ liệu cũ. [Quyết định kiến trúc](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0007-dual-path-streaming-and-low-latency-ml-serving.md) · [Mô hình cửa sổ trượt](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/src/streaming_ml/rules/window_engine.py)
-
-Bài Rust mô phỏng một phân vùng, cửa sổ một phút và độ trễ watermark 30 giây. Một sự kiện đến khi cửa sổ đã đóng khiến kết quả trực tuyến là 2 đơn, trong khi tính lại theo lô được 3. Tăng độ trễ watermark và quan sát lúc nào chênh lệch biến mất. [Đối soát bằng Rust](https://github.com/nhkhangit/geometal-tools-rs/blob/master/examples/window_replay.rs) · [Kiểm thử luồng dữ liệu](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/tests/test_streaming_ml.py)
+Flink cập nhật số liệu theo từng khóa trong cửa sổ trượt. PySpark tính các giá trị tham chiếu từ dữ liệu lịch sử. Nếu hai bên tính cùng một đặc trưng theo hai cách khác nhau, mô hình có thể nhận đầu vào khác với lúc huấn luyện. Tôi dùng chung quy tắc chuẩn hóa đặc trưng cho cả hai luồng. [Quyết định kiến trúc](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0007-dual-path-streaming-and-low-latency-ml-serving.md)
 
 </details>
 
 ### Phân quyền cho trợ lý AI
 
-Trong ví dụ về RAG, tôi lọc tài liệu theo quyền của từng phòng ban trước khi xếp hạng kết quả tìm kiếm. Bài kiểm thử xác nhận người dùng thuộc phòng kỹ thuật chỉ thấy tài liệu họ được phép đọc, kể cả khi tài liệu mật của phòng nhân sự chứa đúng từ khóa. [Thiết kế Bedrock và Milvus](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0008-enterprise-hybrid-rag-with-acl-and-reranking.md) · [Mã truy xuất](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit/blob/main/src/enterprise_rag/retrieval/hybrid_retriever.py) · [Kiểm thử quyền](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit/blob/main/tests/test_enterprise_rag.py)
+Trong ví dụ về RAG, tôi [lọc tài liệu theo phòng ban](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit/blob/main/src/enterprise_rag/retrieval/hybrid_retriever.py#L31-L57) trước khi xếp hạng kết quả. [Bài kiểm thử](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit/blob/main/tests/test_enterprise_rag.py#L43-L57) xác nhận người dùng thuộc phòng kỹ thuật chỉ thấy tài liệu họ được phép đọc, kể cả khi tài liệu của phòng khác chứa đúng từ khóa.
 
-Trong AgentMesh, tôi có thể cấu hình để trợ lý tự tra cứu tồn kho nhưng cần quản lý duyệt trước khi hoàn tiền. Ví dụ bằng Rust cho thấy cách phát hiện một công cụ mới trong danh mục MCP để rà soát quyền trước khi kích hoạt. [So sánh danh mục MCP](https://github.com/nhkhangit/geometal-tools-rs/blob/master/examples/mcp_review.rs) · [Xử lý phê duyệt](https://github.com/nhkhangit/agentmesh-rs/blob/main/crates/agentmesh-app/src/http.rs#L380)
+Trong AgentMesh, mỗi lần trợ lý gọi công cụ qua MCP, hệ thống [kiểm tra quyền theo vai trò của trợ lý](https://github.com/nhkhangit/agentmesh-rs/blob/main/crates/agentmesh-core/src/mcp/policy.rs). Với công cụ cần người phê duyệt, hệ thống trả về trạng thái `pending_approval` và chờ duyệt trước khi thực thi. [Luồng phê duyệt](https://github.com/nhkhangit/agentmesh-rs/blob/main/crates/agentmesh-app/src/http.rs#L353-L414)
+
+## Geometal Incident Lab (Dự kiến)
+
+**Cùng là lỗi HTTP 504, làm sao phân biệt kết nối mạng chậm với truy vấn đang chờ khóa trong PostgreSQL?**
+
+Tôi dự định mô phỏng cả hai tình huống. Người học sẽ dùng trace ID để lần theo một yêu cầu qua các dịch vụ và so sánh thời gian kết nối của gateway với thời gian chờ khóa trong PostgreSQL. Sau khi xử lý, họ sẽ chạy lại kịch bản để kiểm chứng cách khắc phục.
+
+Kafka sẽ tiếp nhận log và trace từ OpenTelemetry, Flink sẽ phát hiện độ trễ tăng đột biến, còn Spark sẽ dựng lại diễn biến sự cố từ dữ liệu đã lưu. Khi gợi ý bước kiểm tra tiếp theo, trợ lý AI sẽ trích dẫn dòng log và span liên quan.
 
 ## Hệ sinh thái Geometal
 
 | Nhu cầu | Điểm bắt đầu |
 | --- | --- |
 | Học thiết kế hệ thống | Giải một tình huống, đọc bài học và sửa sơ đồ. [System Design](https://geometal.store/system-design) · [SA Hub](https://sa.geometal.store/roadmap) · [Architecture Studio](https://arch.geometal.store/) · [Thực hành Python](https://geometal.store/courses/3/doc-csv-xuat-json) |
-| Kiểm thử và xử lý dữ liệu | Đối soát CSV, chạy lại API, xem kế hoạch PostgreSQL, thử gửi trùng và rà soát thay đổi công cụ AI. [Tools](https://tools.geometal.store/) · [RequestLab](https://requestlab.geometal.store/) · [PG Doctor](https://pg.geometal.store/) · [Webhook Chaos](https://webhook.geometal.store/) · [MCP Shield](https://mcp.geometal.store/) |
+| Kiểm thử API và cơ sở dữ liệu | Gửi lại yêu cầu API, đọc kế hoạch thực thi truy vấn và mô phỏng hàng chờ kết nối PostgreSQL. [Tools](https://tools.geometal.store/) · [RequestLab](https://requestlab.geometal.store/) · [PG Doctor](https://pg.geometal.store/) |
 | Quản lý công việc | Ghi nhật ký, tổ chức phiên tập trung và đối chiếu thời gian với công việc đã hoàn thành. [InsightManager](https://insight.geometal.store/insight/) |
-| AI cho doanh nghiệp | Tra cứu sản phẩm, trả lời theo quy định của cửa hàng và chuyển yêu cầu cần duyệt cho quản lý. [AgentMesh](https://agentmesh.geometal.store/) · [Mã Rust](https://github.com/nhkhangit/agentmesh-rs) · [Kết nối doanh nghiệp](https://github.com/nhkhangit/agentmesh-enterprise) |
+| Kiểm tra quyền của trợ lý AI | Xem công cụ được gọi, vai trò của trợ lý, kết quả và thời gian thực thi. [MCP Shield](https://mcp.geometal.store/) · [Nhật ký AgentMesh](https://github.com/nhkhangit/agentmesh-rs/blob/main/crates/agentmesh-core/src/mcp/inspector.rs) |
 | Chơi và khám phá | Chơi cờ, giải Sudoku hoặc khám phá thế giới 3D cùng bạn bè. [Geometal Games](https://games.geometal.store/) |
 
 <details>
