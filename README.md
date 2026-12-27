@@ -1,28 +1,41 @@
 # Khang Nguyen
 
-**Solution Architect · Big Data, Cloud & AI Integration**
+**Systems Integration** · **Big Data** · **Applied AI**
 
-I design event-driven systems and build Geometal. I turn questions about data freshness, cloud capacity and AI permissions into small experiments that engineers can run, break and adapt.
+I’m a **Solution Architect** with **5 years of experience in IT**. I built [Geometal](https://geometal.store/) to turn lessons from my work into hands-on labs. You can follow the diagrams, run the code, and test how a design handles failures.
 
-[Geometal](https://geometal.store/) · [Architecture decisions](https://github.com/nhkhangit/geometal-adr-vault) · [Rust library](https://github.com/nhkhangit/geometal-tools-rs) · [Tiếng Việt](https://github.com/nhkhangit/nhkhangit/blob/main/GEOMETAL.vi.md) · [info@geometal.store](mailto:info@geometal.store)
+[Tiếng Việt](https://github.com/nhkhangit/nhkhangit/blob/main/GEOMETAL.vi.md) · [Architecture decisions](https://github.com/nhkhangit/geometal-adr-vault) · [Rust examples](https://github.com/nhkhangit/geometal-tools-rs) · [info@geometal.store](mailto:info@geometal.store)
 
-## Architecture work
+## Architecture in practice
 
-| Area | Decision and trade-off | Evidence |
-| --- | --- | --- |
-| **Big Data** | Compute historical features in batches and score new events as they arrive. Closing a window early reduces waiting time. A batch replay shows which counts need correcting. | [Streaming ML blueprint](https://github.com/nhkhangit/realtime-streaming-ml-blueprint) · [Window reconciliation](https://github.com/nhkhangit/geometal-tools-rs/blob/master/examples/window_replay.rs) |
-| **Cloud** | In my three-zone model, 14 replicas must survive a zone outage. That costs 7 extra replicas. On EKS, I restrict ingress from API pods to data services and monitor p99 latency and 5xx rates. | [Capacity model](https://github.com/nhkhangit/geometal-tools-rs/blob/master/examples/capacity_plan.rs) · [Network policy](https://github.com/nhkhangit/aws-eks-calico-security-blueprint/blob/main/calico/02-allow-api-to-kafka-postgres.yaml) · [Alerts](https://github.com/nhkhangit/aws-eks-calico-security-blueprint/blob/main/observability/prometheus-alerts.yaml) |
-| **AI integration** | I filter documents by department before ranking. When an MCP catalog adds a refund action, I review the new permission and route sensitive calls for human approval. | [Hybrid retrieval](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit/blob/main/src/enterprise_rag/retrieval/hybrid_retriever.py) · [Access tests](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit/blob/main/tests/test_enterprise_rag.py) · [AgentMesh approval path](https://github.com/nhkhangit/agentmesh-rs/blob/main/crates/agentmesh-app/src/http.rs#L380) |
+### Safe retries for partner APIs
 
-## Geometal
+When a partner retries a request after a timeout, my [sample API](https://github.com/nhkhangit/event-driven-openapi-blueprint) returns the original response if the idempotency key and payload match. If the payload changes under the same key, the API returns `409 Conflict`. A [transactional outbox](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0006-idempotent-event-driven-apis-with-outbox.md) lets me commit the business change and the event together, then publish the event to Kafka.
 
-I built Geometal so engineers can follow one problem from a design exercise to a diagram, a failing test and a working implementation.
+### Stream recovery after a crash
 
-- **Learn system design** by working through a case, reading the reasoning and editing a blueprint. [Practice](https://geometal.store/system-design) · [SA Hub](https://sa.geometal.store/roadmap) · [Architecture Studio](https://arch.geometal.store/)
+In my [Kafka and Flink lab](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/lab/README.md), I stop a worker while it’s awarding loyalty points, then restore it from a checkpoint. I use Spark to recalculate the awards from the original data. In the [recorded run](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/lab/evidence/million.json), every streaming decision matched the batch result.
+
+### Permissions for AI assistants
+
+My [retrieval example](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit/blob/main/src/enterprise_rag/retrieval/hybrid_retriever.py) filters documents by department before ranking them, so an engineer’s search excludes restricted HR files. In [AgentMesh](https://github.com/nhkhangit/agentmesh-rs/blob/main/crates/agentmesh-app/src/http.rs#L380), I can let an assistant check stock and require human approval for refunds.
+
+## Explore Geometal
+
+- **Practice system design** with a case study and an editable diagram. [Exercises](https://geometal.store/system-design) · [SA Hub](https://sa.geometal.store/roadmap) · [Architecture Studio](https://arch.geometal.store/)
 - **Test data and APIs** with browser tools and 21 Rust modules. [Tools](https://tools.geometal.store/) · [RequestLab](https://requestlab.geometal.store/) · [PG Doctor](https://pg.geometal.store/) · [Webhook Chaos](https://webhook.geometal.store/) · [MCP Shield](https://mcp.geometal.store/)
+- **Build a retail assistant** that looks up products and answers questions using store policies. [AgentMesh](https://agentmesh.geometal.store/) · [Rust implementation](https://github.com/nhkhangit/agentmesh-rs) · [Enterprise adapters](https://github.com/nhkhangit/agentmesh-enterprise)
+
+<details>
+<summary>More examples and projects</summary>
+
+- **Plan for a zone outage** across three availability zones. The EKS examples cover network access and monitoring. [Capacity model](https://github.com/nhkhangit/geometal-tools-rs/blob/master/examples/capacity_plan.rs) · [Network policy](https://github.com/nhkhangit/aws-eks-calico-security-blueprint/blob/main/calico/02-allow-api-to-kafka-postgres.yaml) · [Alerts](https://github.com/nhkhangit/aws-eks-calico-security-blueprint/blob/main/observability/prometheus-alerts.yaml)
+- **Investigate late events** by comparing a streaming count with a batch replay. [Streaming ML blueprint](https://github.com/nhkhangit/realtime-streaming-ml-blueprint) · [Window reconciliation](https://github.com/nhkhangit/geometal-tools-rs/blob/master/examples/window_replay.rs)
+- **Test document permissions** by checking which files a search can return for an engineer. [Access tests](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit/blob/main/tests/test_enterprise_rag.py)
 - **Manage work** by connecting time spent to goals, tasks and approvals. [InsightManager](https://insight.geometal.store/insight/)
-- **Integrate AI into a shop** with catalog lookup, policy-aware replies and human review for refunds. [AgentMesh](https://agentmesh.geometal.store/) · [Rust implementation](https://github.com/nhkhangit/agentmesh-rs) · [Enterprise adapters](https://github.com/nhkhangit/agentmesh-enterprise)
 - **Play together** in browser-based board games, puzzles and shared worlds. [Geometal Games](https://games.geometal.store/)
+
+</details>
 
 <details>
 <summary>Service checks and recent architecture decisions</summary>
