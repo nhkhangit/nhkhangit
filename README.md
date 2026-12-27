@@ -6,14 +6,6 @@ I design event-driven systems and build Geometal. I turn questions about data fr
 
 [Geometal](https://geometal.store/) · [Architecture decisions](https://github.com/nhkhangit/geometal-adr-vault) · [Rust library](https://github.com/nhkhangit/geometal-tools-rs) · [Tiếng Việt](https://github.com/nhkhangit/nhkhangit/blob/main/GEOMETAL.vi.md) · [info@geometal.store](mailto:info@geometal.store)
 
-## What happens when a courier reports one delivery three times?
-
-The first response gets lost. The courier retries, then sends a fresh event ID for the same order. Deduplicating by event ID alone lets the third message through.
-
-I track the delivery by `(shop, event_id)` and the reward by `(shop, order)`. The Rust example awards **10 points once** and flags a later request for 15. Restart the in-memory ledger between requests to see where the design needs durable storage.
-
-[Run the Rust example](https://github.com/nhkhangit/geometal-tools-rs#can-three-delivery-notifications-award-points-just-once) · [Read the transactional outbox decision](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0006-idempotent-event-driven-apis-with-outbox.md) · [Edit the sequence diagram](https://tools.geometal.store/mermaid-sandbox#mau=webhook)
-
 ## Architecture work
 
 | Area | Decision and trade-off | Evidence |
