@@ -6,6 +6,16 @@ Tôi có **5 năm kinh nghiệm trong ngành CNTT** và hiện là **Kiến trú
 
 [English profile](https://github.com/nhkhangit) · [Quyết định kiến trúc](https://github.com/nhkhangit/geometal-adr-vault) · [Thư viện Rust](https://github.com/nhkhangit/geometal-tools-rs/blob/master/README.vi.md) · [info@geometal.store](mailto:info@geometal.store)
 
+## Chuyên môn kỹ thuật
+
+| Lĩnh vực | Kỹ năng và ví dụ thực hành |
+| --- | --- |
+| **Kiến trúc giải pháp** | [Thiết kế hệ thống](https://geometal.store/system-design) · Hệ thống phân tán · [Microservices](https://arch.geometal.store/blueprints/saga-pattern-orchestration-vs-choreography-microservices) · [Domain-Driven Design (DDD)](https://github.com/nhkhangit/rust-modular-ddd-blueprint) |
+| **Tích hợp hệ thống** | [Kiến trúc hướng sự kiện](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0006-idempotent-event-driven-apis-with-outbox.md) · REST API · [OpenAPI](https://github.com/nhkhangit/event-driven-openapi-blueprint/blob/main/openapi/partner-payments-v1.yaml) · Webhook · Transactional Outbox |
+| **Dữ liệu lớn** | [Xử lý luồng](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/lab/stream/src/main/java/store/geometal/Rewards.java) với Apache Kafka và Apache Flink · [Xử lý theo lô](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/lab/batch/src/main/java/store/geometal/Reconcile.java) với Apache Spark và Apache Iceberg |
+| **Ứng dụng AI** | AI tạo sinh · [Retrieval-Augmented Generation (RAG)](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit) · Cơ sở dữ liệu vector Milvus · [AI Agent](https://github.com/nhkhangit/agentmesh-enterprise) · [Model Context Protocol (MCP)](https://github.com/nhkhangit/agentmesh-rs) |
+| **Hạ tầng đám mây** | [AWS EKS và Kubernetes](https://github.com/nhkhangit/aws-eks-calico-security-blueprint) · [Docker](https://github.com/nhkhangit/agentmesh-rs/blob/main/docker-compose.yml) · [CI/CD với GitHub Actions](https://github.com/nhkhangit/agentmesh-rs/blob/main/.github/workflows/release.yml) · Prometheus · Grafana |
+
 ## Bài toán kiến trúc trên Geometal
 
 ### Xử lý yêu cầu gửi lại từ đối tác

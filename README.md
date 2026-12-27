@@ -6,6 +6,16 @@ I’m a **Solution Architect** with **5 years of experience in IT**. I built [Ge
 
 [Tiếng Việt](https://github.com/nhkhangit/nhkhangit/blob/main/GEOMETAL.vi.md) · [Architecture decisions](https://github.com/nhkhangit/geometal-adr-vault) · [Rust examples](https://github.com/nhkhangit/geometal-tools-rs) · [info@geometal.store](mailto:info@geometal.store)
 
+## Technical Expertise
+
+| Area | Skills and public examples |
+| --- | --- |
+| **Solution Architecture** | [System Design](https://geometal.store/system-design) · Distributed Systems · [Microservices](https://arch.geometal.store/blueprints/saga-pattern-orchestration-vs-choreography-microservices) · [Domain-Driven Design (DDD)](https://github.com/nhkhangit/rust-modular-ddd-blueprint) |
+| **Enterprise Integration** | [Event-Driven Architecture](https://github.com/nhkhangit/geometal-adr-vault/blob/main/docs/adr/0006-idempotent-event-driven-apis-with-outbox.md) · REST APIs · [OpenAPI](https://github.com/nhkhangit/event-driven-openapi-blueprint/blob/main/openapi/partner-payments-v1.yaml) · Webhooks · Transactional Outbox |
+| **Big Data** | [Stream Processing](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/lab/stream/src/main/java/store/geometal/Rewards.java) with Apache Kafka and Apache Flink · [Batch Data Pipelines](https://github.com/nhkhangit/realtime-streaming-ml-blueprint/blob/main/lab/batch/src/main/java/store/geometal/Reconcile.java) with Apache Spark and Apache Iceberg |
+| **Applied AI** | Generative AI · [Retrieval-Augmented Generation (RAG)](https://github.com/nhkhangit/enterprise-rag-bedrock-milvus-kit) · Milvus vector database · [AI Agents](https://github.com/nhkhangit/agentmesh-enterprise) · [Model Context Protocol (MCP)](https://github.com/nhkhangit/agentmesh-rs) |
+| **Cloud & Infrastructure** | [AWS EKS and Kubernetes](https://github.com/nhkhangit/aws-eks-calico-security-blueprint) · [Docker](https://github.com/nhkhangit/agentmesh-rs/blob/main/docker-compose.yml) · [CI/CD with GitHub Actions](https://github.com/nhkhangit/agentmesh-rs/blob/main/.github/workflows/release.yml) · Prometheus · Grafana |
+
 ## Architecture in practice
 
 ### Safe retries for partner APIs
