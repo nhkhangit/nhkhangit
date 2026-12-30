@@ -73,7 +73,7 @@ The [daily check](https://github.com/nhkhangit/nhkhangit/actions/workflows/ecosy
 | [MCP Shield](https://mcp.geometal.store/) | 🟢 Live |
 | [InsightManager](https://insight.geometal.store/insight/) | 🟢 Live |
 | [AgentMesh](https://agentmesh.geometal.store/) | 🟢 Live |
-| [Geometal Games](https://games.geometal.store/) | 🟢 Live |
+| [Geometal Games](https://games.geometal.store/) | 🟡 Checking |
 <!-- ECOSYSTEM_STATUS:END -->
 
 **Recent architecture decisions**
